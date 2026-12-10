@@ -215,3 +215,52 @@ p { overflow-wrap: anywhere }
   .hero .button { margin-top: .8rem }
   .portrait img { aspect-ratio: 1; max-height: 70vh }
 }
+
+/* Line drawing of a brain, traced once when it scrolls into view. */
+.brain { display: block; width: min(100%, 300px); height: auto; margin-top: 1.5rem; fill: none; stroke: var(--accent); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round }
+.brain circle { fill: var(--accent); stroke: none }
+.brain.waiting path { stroke-dasharray: 1; stroke-dashoffset: 1 }
+.brain.waiting circle { opacity: 0 }
+.brain path { transition: stroke-dashoffset 2.4s ease-in-out }
+.brain circle { transition: opacity .6s ease 2s }
+.brain.drawn path { stroke-dasharray: 1; stroke-dashoffset: 0 }
+.brain.drawn circle { opacity: 1 }
+
+/* Example of the situation, thought, emotion and action cycle. */
+.cycle { text-align: center }
+.cycle-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; list-style: none; padding: 0; margin: 2.2rem auto 0; max-width: 760px }
+.cycle-steps li { position: relative; display: flex; justify-content: center }
+.cycle-steps li:not(:last-child)::after { content: '→'; position: absolute; right: -1.4rem; top: 50%; translate: 0 -50%; color: #805837 }
+.cycle-steps button { width: 100%; max-width: 128px; aspect-ratio: 1; border-radius: 50%; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); font: 600 .85rem/1.3 'Segoe UI', Arial, sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .15rem; cursor: pointer; transition: background-color .25s ease, color .25s ease, transform .25s ease }
+.cycle-steps button span { font: italic 1.5rem var(--serif) }
+.cycle-steps button[aria-pressed="true"] { background: var(--ink); color: var(--paper); transform: scale(1.07) }
+.cycle-panels { max-width: 34rem; margin: 2rem auto 0 }
+.cycle-panel { padding-block: 1rem; border-top: 1px solid var(--accent) }
+.cycle-panel h3 { font-size: 1.7rem }
+.cycle-panel:not([hidden]) { animation: answer-in 300ms ease-out }
+.cycle-note { max-width: 40rem; margin: 1.5rem auto 0; font-size: .85rem }
+@media (max-width: 560px) {
+  .cycle-steps { grid-template-columns: 1fr 1fr; gap: 1.4rem 2rem; max-width: 300px }
+  .cycle-steps li:nth-child(2)::after { content: '↓'; right: 50%; top: auto; bottom: -1.35rem; translate: 50% 0 }
+  .cycle-steps li:nth-child(3) { order: 4 }
+  .cycle-steps li:nth-child(3)::after { content: '←'; right: auto; left: -1.4rem }
+  .cycle-steps li:nth-child(4) { order: 3 }
+  .cycle-steps li:nth-child(4)::after { content: none }
+  .cycle-steps li:nth-child(3):not(:last-child)::after { content: '←' }
+}
+
+/* Breathing pause: only moves after the visitor asks for it. */
+.breath { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 8% }
+.breath-note { font-size: .85rem }
+.breath-button { border: 0; font-family: inherit; cursor: pointer; min-height: 48px }
+@media (max-width: 760px) { .brain { margin-inline: auto } }
+.breath-stage { display: flex; flex-direction: column; align-items: center; gap: 1rem }
+.breath-stage[hidden] { display: none }
+.breath-circle { width: 180px; height: 180px; border-radius: 50%; border: 1px solid var(--accent); background: radial-gradient(circle, #ded0bc 0 55%, #ded0bc55 56% 100%); transform: scale(.65); transition: transform 4s ease-in-out }
+.breath-text { font: italic 1.5rem var(--serif); min-height: 1.7em }
+@media (max-width: 760px) { .breath { grid-template-columns: minmax(0, 1fr); gap: 2rem } }
+@media (prefers-reduced-motion: reduce) {
+  .brain path, .brain circle, .cycle-steps button, .breath-circle { transition: none }
+  .cycle-panel:not([hidden]) { animation: none }
+  .breath-circle { transform: scale(.85) !important }
+}
