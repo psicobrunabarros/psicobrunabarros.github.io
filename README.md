@@ -22,7 +22,8 @@ Acesse http://127.0.0.1:8000 e encerre com Ctrl+C.
 
 ## Manutenção
 
-- index.html contém as seções, os textos, a identificação profissional, os links e os metadados de busca. Se mudar endereço ou telefone, atualize também os dados estruturados no início do arquivo. Os três links wa.me usam o código do país, DDD e número.
+- index.html contém as seções, os textos, a identificação profissional, os links e os metadados de busca. Se mudar endereço ou telefone, atualize também os dados estruturados no início do arquivo. Os links wa.me usam o código do país, DDD e número.
 - site.css concentra as cores, a tipografia e o layout. site.js controla o menu móvel. As perguntas frequentes usam controles nativos do HTML.
 - A raiz contém duas resoluções WebP de cada retrato e os 18 SVGs originais. A página usa a marca completa no cabeçalho e no rodapé e o símbolo como ícone da aba.
+- compartilhamento.jpg (1200×630) é a imagem da prévia ao compartilhar o link; apple-touch-icon.png é o ícone usado ao salvar o site na tela do celular.
 - Endereço de publicação preparado em https://psicobrunabarros.github.io/. Ao adotar domínio próprio, atualize canonical, og:url, og:image e sitemap.xml, além do endereço no robots.txt e nos dados estruturados.
