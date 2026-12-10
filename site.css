@@ -141,3 +141,14 @@ details[open] p { animation: answer-in 240ms ease-out }
   .hero-copy, .portrait, nav:not([hidden]), details[open] p { animation: none }
   .button, .menu, .nav-cta, summary, .topics article h3 { transition: none }
 }
+
+.personal-quote { text-align: center; border-bottom: 1px solid var(--line) }
+.personal-quote blockquote { margin: 0 auto; max-width: 25ch; font: italic clamp(1.9rem, 3.6vw, 3.1rem)/1.25 var(--serif); letter-spacing: -.025em }
+.personal-quote figcaption { justify-content: center; flex-wrap: wrap; margin-top: 1.5rem }
+.first-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; list-style: none; padding: 0; margin: 2.2rem 0 0 }
+.first-steps li { border-top: 1px solid var(--accent); padding-top: 1.3rem }
+.first-steps h3 { font-size: clamp(1.55rem, 2.3vw, 2rem); line-height: 1.15; letter-spacing: -.035em }
+@media (max-width: 760px) {
+  .first-steps { grid-template-columns: 1fr; gap: 1.8rem }
+  .personal-quote blockquote { max-width: 22ch }
+}
