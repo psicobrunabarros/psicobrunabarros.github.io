@@ -264,3 +264,17 @@ p { overflow-wrap: anywhere }
   .cycle-panel:not([hidden]) { animation: none }
   .breath-circle { transform: scale(.85) !important }
 }
+
+/* Everyday situations the visitor may recognise. */
+.recognize { display: grid; grid-template-columns: .88fr 1fr; gap: 8%; align-items: start }
+.recognize > * { min-width: 0 }
+.recognize ul { list-style: none; padding: 0; margin: 0 0 1.5rem }
+.recognize li { font: italic 1.3rem/1.4 var(--serif); padding: 1rem 0; border-top: 1px solid var(--line) }
+.recognize li:last-child { border-bottom: 1px solid var(--line) }
+.recognize .button { margin-top: 1.4rem }
+.ease { font-size: .85rem; margin-top: .7rem }
+.contact .ease { text-align: center }
+@media (max-width: 760px) {
+  .recognize { grid-template-columns: minmax(0, 1fr); gap: .5rem }
+  .recognize li { font-size: 1.15rem }
+}
