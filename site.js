@@ -54,3 +54,61 @@ function updateSectionMotion() {
 }
 motionPreference.addEventListener('change', updateSectionMotion);
 updateSectionMotion();
+
+// Trace the brain drawing once. Without this script it is already complete.
+const brain = document.querySelector('.brain');
+if (brain && !motionPreference.matches && 'IntersectionObserver' in window) {
+  brain.classList.add('waiting');
+  const brainObserver = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    brain.classList.replace('waiting', 'drawn');
+    brainObserver.disconnect();
+  }, { threshold: 0.5 });
+  brainObserver.observe(brain);
+}
+
+// Show one step of the example at a time. Without this script all four are listed.
+const cycleButtons = [...document.querySelectorAll('.cycle-steps button')];
+function selectStep(selected) {
+  cycleButtons.forEach((button) => {
+    const active = button === selected;
+    button.setAttribute('aria-pressed', String(active));
+    document.getElementById(button.getAttribute('aria-controls')).hidden = !active;
+  });
+}
+cycleButtons.forEach((button) => button.addEventListener('click', () => selectStep(button)));
+if (cycleButtons.length) selectStep(cycleButtons[0]);
+
+// Breathing pause: five slow cycles, stoppable at any moment.
+const stage = document.querySelector('.breath-stage');
+if (stage) {
+  const circle = stage.querySelector('.breath-circle');
+  const text = stage.querySelector('.breath-text');
+  const toggle = stage.querySelector('.breath-button');
+  let timer;
+  let running = false;
+
+  function stop(message) {
+    running = false;
+    clearTimeout(timer);
+    circle.style.transitionDuration = '1s';
+    circle.style.transform = '';
+    text.textContent = message;
+    toggle.textContent = 'Começar';
+  }
+  function breathe(inhale, remaining) {
+    if (!remaining) return stop('Obrigada pela pausa');
+    const seconds = inhale ? 4 : 6;
+    text.textContent = inhale ? 'Inspire' : 'Solte o ar';
+    circle.style.transitionDuration = `${seconds}s`;
+    circle.style.transform = inhale ? 'scale(1)' : 'scale(.65)';
+    timer = setTimeout(() => breathe(!inhale, inhale ? remaining : remaining - 1), seconds * 1000);
+  }
+  toggle.addEventListener('click', () => {
+    if (running) return stop('Quando quiser');
+    running = true;
+    toggle.textContent = 'Parar';
+    breathe(true, 5);
+  });
+  stage.hidden = false;
+}
