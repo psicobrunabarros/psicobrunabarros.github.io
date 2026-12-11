@@ -30,9 +30,9 @@ nav a,.button,.foot a { text-decoration: none }
 .kicker { font-size: .68rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 650; margin-bottom: 1.2rem }
 .kicker span { color: #865f40; margin: 0 .4rem }
 h1,h2,h3 { font-family: var(--serif); font-weight: 400; line-height: 1.06; letter-spacing: -.047em }
-h1 { font-size: clamp(3.4rem,5.45vw,4.85rem); margin: .32em 0 }
+h1 { font-size: clamp(2.7rem,4.1vw,3.7rem); margin: .3em 0 .45em; text-wrap: balance }
 em { font-weight: 400; color: #805837 }
-.lead { font-size: clamp(1rem,1.5vw,1.16rem); max-width: 37ch }
+.lead { font-size: clamp(1rem,1.5vw,1.16rem); max-width: 37ch; text-wrap: pretty }
 .button { display: inline-flex; align-items: center; gap: 1.4rem; background: var(--ink); color: var(--paper); padding: .85rem 1.35rem; font-size: .9rem; font-weight: 600; border-radius: 2px }
 
 .button span { font-size: 1.2em }
@@ -82,7 +82,6 @@ details p { padding: 0 1.2rem 1.25rem 0 }
   .nav-cta { border: 0; padding-inline: 0 }
   .hero,.about,.split,.modes { grid-template-columns: 1fr; gap: 1.8rem }
   .hero { padding-block: 2rem; gap: 2rem }
-  h1 { font-size: clamp(3.1rem,9.8vw,4.6rem) }
   .portrait { width: min(100%,510px); justify-self: center }
   .portrait img { aspect-ratio: 1.1; object-position: center 22% }
   .second { width: min(100%,420px); max-height: 400px }
@@ -95,7 +94,7 @@ details p { padding: 0 1.2rem 1.25rem 0 }
 @media(min-width:761px) and (max-width:960px) {
   .hero { gap: 4% }
   nav { gap: 1rem }
-  h1 { font-size: 5.9vw }
+  h1 { font-size: min(clamp(2.3rem,4.8vw,2.9rem), 7vw) }
 }
 
 
@@ -142,15 +141,13 @@ details[open] p { animation: answer-in 240ms ease-out }
   .button, .menu, .nav-cta, summary, .topics article h3 { transition: none }
 }
 
-.personal-quote { text-align: center; border-bottom: 1px solid var(--line) }
-.personal-quote blockquote { margin: 0 auto; max-width: 25ch; font: italic clamp(1.9rem, 3.6vw, 3.1rem)/1.25 var(--serif); letter-spacing: -.025em }
-.personal-quote figcaption { justify-content: center; flex-wrap: wrap; margin-top: 1.5rem }
+.welcome { text-align: center; border-bottom: 1px solid var(--line); padding-block: clamp(40px, 5vw, 68px) }
+.welcome p { max-width: 36ch; margin-inline: auto; font: clamp(1.25rem, 2vw, 1.6rem)/1.5 var(--serif); text-wrap: balance }
 .first-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; list-style: none; padding: 0; margin: 2.2rem 0 0 }
 .first-steps li { border-top: 1px solid var(--accent); padding-top: 1.3rem }
 .first-steps h3 { font-size: clamp(1.55rem, 2.3vw, 2rem); line-height: 1.15; letter-spacing: -.035em }
 @media (max-width: 760px) {
   .first-steps { grid-template-columns: 1fr; gap: 1.8rem }
-  .personal-quote blockquote { max-width: 22ch }
 }
 
 /* Keyboard focus contrasts with the surface around each call to action. */
@@ -169,7 +166,8 @@ h1, h2, h3 { overflow-wrap: anywhere }
 }
 @media (max-width: 760px) {
   .hero, .about, .split, .modes { grid-template-columns: minmax(0, 1fr) }
-  h1 { font-size: clamp(2.4rem, 13vw, 4.6rem) }
+  h1 { font-size: min(clamp(2rem, 9.2vw, 3rem), 12vw); line-height: 1.12; letter-spacing: -.035em }
+  .hero .lead { font-size: 1rem; line-height: 1.55 }
   h2 { font-size: min(2.5rem, 11vw) }
   .hero .kicker { display: flex; flex-wrap: wrap; gap: 0 .4em }
   header { align-items: center }
@@ -182,7 +180,6 @@ h1, h2, h3 { overflow-wrap: anywhere }
 .foot > * { min-width: 0; overflow-wrap: anywhere }
 
 figcaption { flex-wrap: wrap }
-.personal-quote blockquote { overflow-wrap: anywhere }
 
 header { flex-wrap: wrap }
 nav { flex-wrap: wrap; max-width: 100%; min-width: 0 }
@@ -198,7 +195,6 @@ p { overflow-wrap: anywhere }
 /* Enlarged text on narrow phones: headings shrink to fit and the footer stacks. */
 @media (max-width: 760px) {
   h3, .first-steps h3 { font-size: min(1.7rem, 9.5vw) }
-  .personal-quote blockquote { font-size: min(1.9rem, 10vw) }
   .faq, .faq summary { min-width: 0; overflow-wrap: anywhere }
   .foot { grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr)) }
 }
@@ -208,12 +204,19 @@ p { overflow-wrap: anywhere }
   header { min-height: 0; padding-block: 2px }
   .brand { padding-block: 2px }
   .brand img { width: 84px; height: 43px }
-  .hero { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 5%; padding-block: 1rem; align-items: start }
-  .hero .kicker { margin-bottom: .3rem }
-  .hero h1 { font-size: 2.3rem; margin: .2em 0 }
-  .hero .lead { font-size: .94rem; line-height: 1.5 }
-  .hero .button { margin-top: .8rem }
+  .hero { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 5%; padding-block: .5rem 1rem; align-items: start }
+  .hero .kicker { margin-bottom: .2rem }
+  .hero h1 { font-size: 1.5rem; margin: .1em 0 .25em }
+  .hero .lead { font-size: .9rem; line-height: 1.4; max-width: 52ch }
+  .hero .button { margin-top: .6rem; padding-block: .65rem }
   .portrait img { aspect-ratio: 1; max-height: 70vh }
+}
+
+/* Small phones: tighter spacing keeps the first WhatsApp button on the first screen. */
+@media (max-width: 360px) and (orientation: portrait) {
+  .hero { padding-block: 1rem 2rem }
+  .hero h1 { margin: .15em 0 .35em }
+  .hero .button { margin-top: 1rem }
 }
 
 /* Line drawing of a brain, traced once when it scrolls into view. */
@@ -228,19 +231,23 @@ p { overflow-wrap: anywhere }
 
 /* Example of the situation, thought, emotion and action cycle. */
 .cycle { text-align: center }
-.cycle-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; list-style: none; padding: 0; margin: 2.2rem auto 0; max-width: 760px }
-.cycle-steps li { position: relative; display: flex; justify-content: center }
+.cycle-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: min(2rem, 5vw); list-style: none; padding: 0; margin: 2.2rem auto 0; max-width: 760px }
+.cycle-steps li { position: relative; display: flex; justify-content: center; min-width: 0 }
 .cycle-steps li:not(:last-child)::after { content: '→'; position: absolute; right: -1.4rem; top: 50%; translate: 0 -50%; color: #805837 }
-.cycle-steps button { width: 100%; max-width: 128px; aspect-ratio: 1; border-radius: 50%; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); font: 600 .85rem/1.3 'Segoe UI', Arial, sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .15rem; cursor: pointer; transition: background-color .25s ease, color .25s ease, transform .25s ease }
-.cycle-steps button span { font: italic 1.5rem var(--serif) }
+.cycle-steps button { width: 100%; max-width: 128px; aspect-ratio: 1; border-radius: 50%; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); font: 600 min(.85rem, 2.4vw)/1.3 'Segoe UI', Arial, sans-serif; min-width: 0; padding: 0; overflow-wrap: anywhere; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .15rem; cursor: pointer; transition: background-color .25s ease, color .25s ease, transform .25s ease }
+.cycle-steps button span { font: italic min(1.5rem, 5vw) var(--serif) }
+.cycle-steps button:focus-visible { outline-color: var(--ink) }
 .cycle-steps button[aria-pressed="true"] { background: var(--ink); color: var(--paper); transform: scale(1.07) }
-.cycle-panels { max-width: 34rem; margin: 2rem auto 0 }
+.cycle-panels { max-width: 34rem; min-height: 7.9rem; margin: 2rem auto 0 }
 .cycle-panel { padding-block: 1rem; border-top: 1px solid var(--accent) }
 .cycle-panel h3 { font-size: 1.7rem }
 .cycle-panel:not([hidden]) { animation: answer-in 300ms ease-out }
 .cycle-note { max-width: 40rem; margin: 1.5rem auto 0; font-size: .85rem }
 @media (max-width: 560px) {
-  .cycle-steps { grid-template-columns: 1fr 1fr; gap: 1.4rem 2rem; max-width: 300px }
+  .cycle-panels { min-height: 9.5rem }
+  .cycle-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem min(2rem, 9vw); max-width: 300px }
+  .cycle-steps button { font-size: min(.85rem, 5.5vw) }
+  .cycle-steps button span { font-size: min(1.5rem, 9vw) }
   .cycle-steps li:nth-child(2)::after { content: '↓'; right: 50%; top: auto; bottom: -1.35rem; translate: 50% 0 }
   .cycle-steps li:nth-child(3) { order: 4 }
   .cycle-steps li:nth-child(3)::after { content: '←'; right: auto; left: -1.4rem }
@@ -272,8 +279,6 @@ p { overflow-wrap: anywhere }
 .recognize li { font: italic 1.3rem/1.4 var(--serif); padding: 1rem 0; border-top: 1px solid var(--line) }
 .recognize li:last-child { border-bottom: 1px solid var(--line) }
 .recognize .button { margin-top: 1.4rem }
-.ease { font-size: .85rem; margin-top: .7rem }
-.contact .ease { text-align: center }
 @media (max-width: 760px) {
   .recognize { grid-template-columns: minmax(0, 1fr); gap: .5rem }
   .recognize li { font-size: 1.15rem }
