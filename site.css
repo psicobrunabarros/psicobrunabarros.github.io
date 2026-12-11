@@ -283,3 +283,22 @@ p { overflow-wrap: anywhere }
   .recognize { grid-template-columns: minmax(0, 1fr); gap: .5rem }
   .recognize li { font-size: 1.15rem }
 }
+
+/* Small line drawings, traced once like the brain. */
+.doodle { display: block; fill: none; stroke: var(--accent); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round }
+.doodle .dot { fill: var(--accent); stroke: none; transition: opacity .6s ease 1.6s }
+.doodle path { transition: stroke-dashoffset 2.2s ease-in-out }
+.doodle.waiting path { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0 }
+.doodle.waiting .dot { opacity: 0 }
+.doodle.drawn path { stroke-dasharray: 1; stroke-dashoffset: 0 }
+.tangle { width: min(100%, 280px); height: auto; margin-top: 1rem }
+.journey { width: 100%; height: auto; margin-top: .5rem }
+.journey + .first-steps { margin-top: 1.5rem }
+.topic-icon { width: 46px; height: 46px; margin-bottom: .6rem; stroke: #e4c6a6 }
+@media (max-width: 760px) {
+  .tangle { margin: .5rem auto 1rem }
+  .journey { stroke-width: 5 }
+}
+@media (prefers-reduced-motion: reduce) {
+  .doodle path, .doodle .dot { transition: none }
+}
