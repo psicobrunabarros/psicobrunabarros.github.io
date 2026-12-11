@@ -55,16 +55,20 @@ function updateSectionMotion() {
 motionPreference.addEventListener('change', updateSectionMotion);
 updateSectionMotion();
 
-// Trace the brain drawing once. Without this script it is already complete.
-const brain = document.querySelector('.brain');
-if (brain && !motionPreference.matches && 'IntersectionObserver' in window) {
-  brain.classList.add('waiting');
-  const brainObserver = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) return;
-    brain.classList.replace('waiting', 'drawn');
-    brainObserver.disconnect();
+// Trace each drawing once when it scrolls into view. Without this script they are already complete.
+if (!motionPreference.matches && 'IntersectionObserver' in window) {
+  const drawingObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      drawingObserver.unobserve(entry.target);
+      entry.target.classList.remove('waiting');
+      entry.target.classList.add('drawn');
+    });
   }, { threshold: 0.5 });
-  brainObserver.observe(brain);
+  document.querySelectorAll('.brain, .doodle').forEach((drawing) => {
+    drawing.classList.add('waiting');
+    drawingObserver.observe(drawing);
+  });
 }
 
 // Show one step of the example at a time. Without this script all four are listed.
