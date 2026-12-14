@@ -302,3 +302,39 @@ p { overflow-wrap: anywhere }
 @media (prefers-reduced-motion: reduce) {
   .doodle path, .doodle .dot { transition: none }
 }
+
+/* Aviso de cookies analíticos e links de privacidade. */
+.consent { position: fixed; inset: auto 0 0; z-index: 20; max-height: 70vh; overflow: auto; background: var(--paper); color: var(--ink); border-top: 3px solid var(--accent); box-shadow: 0 -6px 24px rgba(0,0,0,.14); padding: .8rem 0 calc(.8rem + env(safe-area-inset-bottom)) }
+.consent[hidden] { display: none }
+.consent .wrap { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .7rem 2rem }
+.consent-text { flex: 1 1 18rem; font-size: .85rem; line-height: 1.45 }
+.consent-actions { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; flex: 0 1 20rem }
+.consent-actions button { min-height: 44px; padding: .5rem .8rem; border: 2px solid var(--ink); border-radius: 2px; background: var(--ink); color: var(--paper); font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer }
+.consent :focus-visible { outline-color: var(--ink) }
+.foot-privacy { display: flex; flex-wrap: wrap; gap: 0 1.5rem; flex-basis: 100%; grid-column: 1 / -1 }
+.foot-privacy a, .foot-privacy button { display: inline-flex; align-items: center; min-height: 44px }
+.foot-privacy button { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer }
+.foot .foot-privacy a, .foot .foot-privacy button { text-decoration: underline }
+@media (max-width: 760px) {
+  .consent .wrap { width: 92% }
+  .consent-actions { flex: 1 0 100% }
+  .consent-text { font-size: .8rem }
+}
+
+@media (max-width: 760px) and (orientation: portrait) {
+  .consent { padding-top: .6rem }
+  .consent .wrap { gap: .5rem }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .consent { padding: .4rem 0 }
+  .consent .wrap { flex-wrap: nowrap; gap: 1rem }
+  .consent-text { flex-basis: 0; font-size: .75rem; line-height: 1.35 }
+  .consent-actions { flex: 0 0 15rem }
+}
+
+/* Página de privacidade. */
+.legal { max-width: 46rem; padding-block: 2rem 4rem }
+.legal h1 { font-size: clamp(2rem,6vw,3rem) }
+.legal h2 { font-size: 1.5rem; margin: 2rem 0 .6rem }
+.legal p, .legal ul { margin: 0 0 .9rem; line-height: 1.65 }
+.legal .note { border-left: 3px solid var(--accent); padding-left: .9rem; font-size: .9rem }
