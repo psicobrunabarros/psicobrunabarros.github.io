@@ -16,6 +16,7 @@ A conta deve ser de um e-mail Google da própria Bruna, que fica como administra
 Os nomes dos menus podem variar um pouco.
 
 - Coleta de dados: **Google Signals desativado**.
+- **Dados fornecidos pelo usuário: desativado**, também nas configurações da tag do fluxo de dados. Ligado, o Google procuraria e-mail, telefone e endereço na página.
 - Configurações da conta: compartilhamento de dados com o Google **desmarcado**.
 - Retenção de dados: **2 meses**.
 - Fluxo de dados → Ocultar dados: ative a ocultação de e-mail e de parâmetros de URL.
