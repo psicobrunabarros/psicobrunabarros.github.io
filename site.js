@@ -116,3 +116,41 @@ if (stage) {
   });
   stage.hidden = false;
 }
+
+// Temas: destaca o tema em leitura e troca o desenho ao lado. Sem este script a lista fica como antes.
+const themes = document.querySelector('.themes');
+if (themes && 'IntersectionObserver' in window) {
+  const articles = [...themes.querySelectorAll('.topics article')];
+  const stageArts = [...themes.querySelectorAll('.theme-stage .theme-art')];
+  const inlineArts = articles.map((article, i) => article.insertBefore(stageArts[i].cloneNode(true), article.firstChild));
+  themes.classList.add('live');
+
+  function play(art) {
+    art.classList.remove('play');
+    void art.getBoundingClientRect();
+    art.classList.add('play');
+  }
+  let current = -1;
+  function update() {
+    const line = window.innerHeight * 0.5;
+    const distance = (article) => {
+      const box = article.getBoundingClientRect();
+      return Math.abs((box.top + box.bottom) / 2 - line);
+    };
+    const next = articles.reduce((best, article, i) => (distance(article) < distance(articles[best]) ? i : best), 0);
+    if (next === current) return;
+    current = next;
+    articles.forEach((article, i) => article.classList.toggle('on', i === next));
+    stageArts.forEach((art, i) => art.classList.toggle('on', i === next));
+    play(stageArts[next]);
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+
+  // Cada desenho é traçado quando aparece na tela.
+  const artObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => { if (entry.isIntersecting) play(entry.target.matches('.theme-stage') ? stageArts[current] : entry.target); });
+  }, { threshold: 0.6 });
+  [...inlineArts, themes.querySelector('.theme-stage')].forEach((element) => artObserver.observe(element));
+}
