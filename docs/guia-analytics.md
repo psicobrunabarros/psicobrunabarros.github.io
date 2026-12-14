@@ -18,7 +18,10 @@ Os nomes dos menus podem variar um pouco.
 - Coleta de dados: **Google Signals desativado**.
 - **Dados fornecidos pelo usuário: desativado**, também nas configurações da tag do fluxo de dados. Ligado, o Google procuraria e-mail, telefone e endereço na página.
 - Configurações da conta: compartilhamento de dados com o Google **desmarcado**.
-- Retenção de dados: **2 meses**.
+- Retenção de dados: **2 meses**, nos dados de eventos e nos de usuário.
+- Nas configurações da tag: em **Gerenciar detecção automática de eventos**, tudo desligado.
+- Na tag "Google Analytics", parâmetro de configuração `send_page_view` = `false`. Sem isso, cada visita é registrada duas vezes, uma delas com o endereço completo.
+- Mudanças na tag só valem depois de **Enviar → Publicar**.
 - Fluxo de dados → Ocultar dados: ative a ocultação de e-mail e de parâmetros de URL.
 - Não vincule o Google Ads e não ative User-ID nem recursos de publicidade.
 

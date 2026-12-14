@@ -5,7 +5,7 @@
   // Único lugar a editar. Enquanto algo aqui estiver incompleto, nada é exibido nem coletado.
   const CONFIG = {
     measurementId: 'G-J2DZNCNBGB',     // propriedade "Bruna Barros — Site"
-    medicaoOtimizadaDesligada: false,  // true somente depois de desligar "Medição otimizada" e "dados fornecidos pelo usuário"
+    medicaoOtimizadaDesligada: true,   // true somente depois de desligar "Medição otimizada" e "dados fornecidos pelo usuário"
     hosts: ['psicobrunabarros.github.io', 'psicologabrunabarros.com.br', 'www.psicologabrunabarros.com.br'],
     versao: 1,                         // aumente se o texto ou as finalidades mudarem: a pergunta volta
     dias: 180                          // validade da escolha e dos cookies analíticos
