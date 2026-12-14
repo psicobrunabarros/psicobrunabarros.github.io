@@ -27,3 +27,4 @@ Acesse http://127.0.0.1:8000 e encerre com Ctrl+C.
 - A raiz contém duas resoluções WebP de cada retrato e os 18 SVGs originais. A página usa a marca completa no cabeçalho e no rodapé e o símbolo como ícone da aba.
 - compartilhamento.jpg (1200×630) é a imagem da prévia ao compartilhar o link; apple-touch-icon.png é o ícone usado ao salvar o site na tela do celular.
 - Endereço de publicação preparado em https://psicobrunabarros.github.io/. Ao adotar domínio próprio, atualize canonical, og:url, og:image e sitemap.xml, além do endereço no robots.txt e nos dados estruturados.
+- analytics.js controla o aviso de cookies e o Google Analytics (desativado até haver um ID). Instruções em docs/guia-analytics.md.
